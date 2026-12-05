@@ -1,0 +1,27 @@
+{
+  "name": "teambet",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "Teambet",
+      "trustedOrigins": ["https://preview-xxxx--teambet.amplify.app", "https://teambet.amplify.app"],
+      "emailAndPassword": {
+        "enabled": true
+      },
+      "socialProviders": {
+        "github": {
+          "clientId": "your-github-oauth-client-id",
+          "clientSecret": "${env:GITHUB_CLIENT_SECRET}"
+        }
+      }
+    }
+  }
+}
